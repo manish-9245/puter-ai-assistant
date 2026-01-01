@@ -78,7 +78,7 @@ const fileToBase64 = (file: File): Promise<string> => {
     reader.onload = () => {
       const result = reader.result as string;
       // Remove data URL prefix (e.g., "data:image/png;base64,")
-      const base64 = result.split(',')[1];
+      const base64 = result.split(",")[1];
       resolve(base64);
     };
     reader.onerror = (error) => reject(error);
@@ -89,15 +89,15 @@ const convertFileToPngBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
-    
+
     img.onload = () => {
       URL.revokeObjectURL(url);
-      const canvas = document.createElement('canvas');
+      const canvas = document.createElement("canvas");
       // Resize if too large (max 1024x1024 for many APIs)
       let width = img.width;
       let height = img.height;
       const maxSize = 1024;
-      
+
       if (width > maxSize || height > maxSize) {
         if (width > height) {
           height = (height / width) * maxSize;
@@ -107,24 +107,24 @@ const convertFileToPngBase64 = (file: File): Promise<string> => {
           height = maxSize;
         }
       }
-      
+
       canvas.width = width;
       canvas.height = height;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext("2d");
       if (!ctx) {
-        reject(new Error('Could not get canvas context'));
+        reject(new Error("Could not get canvas context"));
         return;
       }
       ctx.drawImage(img, 0, 0, width, height);
-      const dataUrl = canvas.toDataURL('image/png');
-      resolve(dataUrl.split(',')[1]);
+      const dataUrl = canvas.toDataURL("image/png");
+      resolve(dataUrl.split(",")[1]);
     };
-    
+
     img.onerror = (err) => {
       URL.revokeObjectURL(url);
       reject(err);
     };
-    
+
     img.src = url;
   });
 };
@@ -365,7 +365,7 @@ export default function Home() {
       const editedImageElement = await puter.ai.txt2img(prompt, {
         model: modelToUse,
         input_image: base64,
-        input_image_mime_type: 'image/png',
+        input_image_mime_type: "image/png",
       });
 
       if (editedImageElement instanceof HTMLImageElement) {
